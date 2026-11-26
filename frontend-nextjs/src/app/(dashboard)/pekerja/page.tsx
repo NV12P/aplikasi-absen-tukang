@@ -14,7 +14,7 @@ export default async function PekerjaPage() {
       },
       orderBy: { name: "asc" },
     }),
-    prisma.project.findMany({ where: { isActive: true }, orderBy: { name: "asc" }, select: { id: true, name: true, isActive: true } }),
+    prisma.project.findMany({ where: { isActive: true, isArchived: false }, orderBy: { name: "asc" }, select: { id: true, name: true, isActive: true } }),
     prisma.position.findMany({ orderBy: { name: "asc" } }),
   ]);
 

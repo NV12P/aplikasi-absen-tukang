@@ -75,7 +75,16 @@ export const PUT = apiHandler(async (req: NextRequest, { params }: Params) => {
     },
   });
 
-  return NextResponse.json({ data: serializeBigInt(project) });
+  return NextResponse.json({ data: serializeBigInt({
+    ...project,
+    is_active: project.isActive,
+    is_archived: project.isArchived,
+    archived_at: project.archivedAt,
+    start_date: project.startDate,
+    end_date: project.endDate,
+    created_at: project.createdAt,
+    updated_at: project.updatedAt,
+  }) });
 });
 
 export const DELETE = apiHandler(async (_req: NextRequest, { params }: Params) => {

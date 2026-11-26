@@ -45,6 +45,8 @@ model Project {
   startDate   DateTime?    @map("start_date") @db.Date
   endDate     DateTime?    @map("end_date") @db.Date
   isActive    Boolean      @default(true) @map("is_active")
+  isArchived  Boolean      @default(false) @map("is_archived")
+  archivedAt  DateTime?    @map("archived_at")
   createdAt   DateTime?    @default(now()) @map("created_at")
   updatedAt   DateTime?    @updatedAt @map("updated_at")
   workers     Worker[]
@@ -52,6 +54,7 @@ model Project {
   foreman     Foreman?
 
   @@index([isActive])
+  @@index([isArchived])
   @@map("projects")
 }
 

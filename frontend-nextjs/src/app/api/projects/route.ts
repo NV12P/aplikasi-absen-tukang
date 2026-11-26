@@ -13,11 +13,19 @@ const projectSchema = z.object({
   is_active: z.boolean().optional().default(true),
 });
 
-export const GET = apiHandler(async () => {
+export const GET = apiHandler(async (req: NextRequest) => {
   const session = await auth();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const projects = await prisma.project.findMany({ orderBy: { createdAt: "desc" } });
+  const { searchParams } = new URL(req.url);
+  const archived = searchParams.get("archived"); // "true" = arsip, "false"/"omit" = aktif
+
+  const projects = await prisma.project.findMany({
+    where: archived === "true"
+      ? { isArchived: true }
+      : { isArchived: false },
+    orderBy: { createdAt: "desc" },
+  });
   
   // Map camelCase ke snake_case untuk frontend
   const mapped = projects.map((p) => ({
@@ -28,12 +36,13 @@ export const GET = apiHandler(async () => {
     start_date: p.startDate,
     end_date: p.endDate,
     is_active: p.isActive,
+    is_archived: p.isArchived,
+    archived_at: p.archivedAt,
     created_at: p.createdAt,
     updated_at: p.updatedAt,
   }));
   
   const res = NextResponse.json({ data: mapped });
-  // Cache 30 detik di browser, stale-while-revalidate 60 detik di background
   res.headers.set("Cache-Control", "private, max-age=30, stale-while-revalidate=60");
   return res;
 });

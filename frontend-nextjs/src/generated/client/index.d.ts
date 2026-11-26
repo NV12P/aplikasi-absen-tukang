@@ -3347,6 +3347,8 @@ export namespace Prisma {
     startDate: Date | null
     endDate: Date | null
     isActive: boolean | null
+    isArchived: boolean | null
+    archivedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3359,6 +3361,8 @@ export namespace Prisma {
     startDate: Date | null
     endDate: Date | null
     isActive: boolean | null
+    isArchived: boolean | null
+    archivedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3371,6 +3375,8 @@ export namespace Prisma {
     startDate: number
     endDate: number
     isActive: number
+    isArchived: number
+    archivedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3393,6 +3399,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     isActive?: true
+    isArchived?: true
+    archivedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3405,6 +3413,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     isActive?: true
+    isArchived?: true
+    archivedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3417,6 +3427,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     isActive?: true
+    isArchived?: true
+    archivedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3516,6 +3528,8 @@ export namespace Prisma {
     startDate: Date | null
     endDate: Date | null
     isActive: boolean
+    isArchived: boolean
+    archivedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
     _count: ProjectCountAggregateOutputType | null
@@ -3547,6 +3561,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     workers?: boolean | Project$workersArgs<ExtArgs>
@@ -3563,6 +3579,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["project"]>
@@ -3575,6 +3593,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -3602,6 +3622,8 @@ export namespace Prisma {
       startDate: Date | null
       endDate: Date | null
       isActive: boolean
+      isArchived: boolean
+      archivedAt: Date | null
       createdAt: Date | null
       updatedAt: Date | null
     }, ExtArgs["result"]["project"]>
@@ -4007,6 +4029,8 @@ export namespace Prisma {
     readonly startDate: FieldRef<"Project", 'DateTime'>
     readonly endDate: FieldRef<"Project", 'DateTime'>
     readonly isActive: FieldRef<"Project", 'Boolean'>
+    readonly isArchived: FieldRef<"Project", 'Boolean'>
+    readonly archivedAt: FieldRef<"Project", 'DateTime'>
     readonly createdAt: FieldRef<"Project", 'DateTime'>
     readonly updatedAt: FieldRef<"Project", 'DateTime'>
   }
@@ -7499,6 +7523,8 @@ export namespace Prisma {
     startDate: 'startDate',
     endDate: 'endDate',
     isActive: 'isActive',
+    isArchived: 'isArchived',
+    archivedAt: 'archivedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -7810,6 +7836,8 @@ export namespace Prisma {
     startDate?: DateTimeNullableFilter<"Project"> | Date | string | null
     endDate?: DateTimeNullableFilter<"Project"> | Date | string | null
     isActive?: BoolFilter<"Project"> | boolean
+    isArchived?: BoolFilter<"Project"> | boolean
+    archivedAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     createdAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     updatedAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     workers?: WorkerListRelationFilter
@@ -7825,6 +7853,8 @@ export namespace Prisma {
     startDate?: SortOrderInput | SortOrder
     endDate?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    isArchived?: SortOrder
+    archivedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrderInput | SortOrder
     workers?: WorkerOrderByRelationAggregateInput
@@ -7843,6 +7873,8 @@ export namespace Prisma {
     startDate?: DateTimeNullableFilter<"Project"> | Date | string | null
     endDate?: DateTimeNullableFilter<"Project"> | Date | string | null
     isActive?: BoolFilter<"Project"> | boolean
+    isArchived?: BoolFilter<"Project"> | boolean
+    archivedAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     createdAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     updatedAt?: DateTimeNullableFilter<"Project"> | Date | string | null
     workers?: WorkerListRelationFilter
@@ -7858,6 +7890,8 @@ export namespace Prisma {
     startDate?: SortOrderInput | SortOrder
     endDate?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    isArchived?: SortOrder
+    archivedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrderInput | SortOrder
     _count?: ProjectCountOrderByAggregateInput
@@ -7878,6 +7912,8 @@ export namespace Prisma {
     startDate?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
     endDate?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
     isActive?: BoolWithAggregatesFilter<"Project"> | boolean
+    isArchived?: BoolWithAggregatesFilter<"Project"> | boolean
+    archivedAt?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
     updatedAt?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   }
@@ -8255,6 +8291,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     workers?: WorkerCreateNestedManyWithoutProjectInput
@@ -8270,6 +8308,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     workers?: WorkerUncheckedCreateNestedManyWithoutProjectInput
@@ -8285,6 +8325,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkerUpdateManyWithoutProjectNestedInput
@@ -8300,6 +8342,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkerUncheckedUpdateManyWithoutProjectNestedInput
@@ -8315,6 +8359,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
   }
@@ -8327,6 +8373,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -8339,6 +8387,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -8864,6 +8914,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     isActive?: SortOrder
+    isArchived?: SortOrder
+    archivedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -8880,6 +8932,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     isActive?: SortOrder
+    isArchived?: SortOrder
+    archivedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -8892,6 +8946,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     isActive?: SortOrder
+    isArchived?: SortOrder
+    archivedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -9890,6 +9946,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     workers?: WorkerCreateNestedManyWithoutProjectInput
@@ -9904,6 +9962,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     workers?: WorkerUncheckedCreateNestedManyWithoutProjectInput
@@ -9934,6 +9994,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkerUpdateManyWithoutProjectNestedInput
@@ -9948,6 +10010,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkerUncheckedUpdateManyWithoutProjectNestedInput
@@ -10019,6 +10083,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     attendances?: AttendanceCreateNestedManyWithoutProjectInput
@@ -10033,6 +10099,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     attendances?: AttendanceUncheckedCreateNestedManyWithoutProjectInput
@@ -10112,6 +10180,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     attendances?: AttendanceUpdateManyWithoutProjectNestedInput
@@ -10126,6 +10196,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     attendances?: AttendanceUncheckedUpdateManyWithoutProjectNestedInput
@@ -10169,6 +10241,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     workers?: WorkerCreateNestedManyWithoutProjectInput
@@ -10183,6 +10257,8 @@ export namespace Prisma {
     startDate?: Date | string | null
     endDate?: Date | string | null
     isActive?: boolean
+    isArchived?: boolean
+    archivedAt?: Date | string | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     workers?: WorkerUncheckedCreateNestedManyWithoutProjectInput
@@ -10248,6 +10324,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkerUpdateManyWithoutProjectNestedInput
@@ -10262,6 +10340,8 @@ export namespace Prisma {
     startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    archivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkerUncheckedUpdateManyWithoutProjectNestedInput

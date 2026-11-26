@@ -5,6 +5,7 @@ import { RekapAbsensiClient } from "./RekapAbsensiClient";
 
 export default async function RekapAbsensiPage() {
   const rawProjects = await prisma.project.findMany({
+    where: { isArchived: false },
     orderBy: { name: "asc" },
     select: { id: true, name: true },
   });

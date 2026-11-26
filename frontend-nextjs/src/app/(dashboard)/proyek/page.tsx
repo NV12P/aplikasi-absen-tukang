@@ -20,6 +20,10 @@ export default async function ProyekPage() {
       ? p.endDate.toISOString().split("T")[0]
       : (p.endDate as string | null),
     isActive: p.isActive,
+    isArchived: p.isArchived ?? false,
+    archivedAt: p.archivedAt instanceof Date
+      ? p.archivedAt.toISOString()
+      : (p.archivedAt as string | null) ?? null,
     createdAt: p.createdAt instanceof Date ? p.createdAt.toISOString() : String(p.createdAt ?? ""),
     updatedAt: p.updatedAt instanceof Date ? p.updatedAt.toISOString() : String(p.updatedAt ?? ""),
   }));

@@ -31,6 +31,19 @@ export const POST = apiHandler(async (req: NextRequest) => {
   const { project_id, date, attendances } = parsed.data;
   const dateObj = new Date(date + "T00:00:00.000Z");
 
+  // Validasi: Tolak jika proyek sudah diarsipkan
+  const project = await prisma.project.findUnique({
+    where: { id: BigInt(project_id) },
+    select: { isArchived: true, name: true },
+  });
+  if (!project) return NextResponse.json({ error: "Proyek tidak ditemukan" }, { status: 404 });
+  if (project.isArchived) {
+    return NextResponse.json(
+      { error: "Proyek ini sudah diarsipkan dan tidak dapat menerima absensi baru" },
+      { status: 403 }
+    );
+  }
+
   const workerIds = attendances.map((a) => BigInt(a.worker_id));
   const workers = await prisma.worker.findMany({
     where: { id: { in: workerIds } },

@@ -14,6 +14,19 @@ export const GET = apiHandler(async (req: NextRequest, { params }: Params) => {
   const dateStr = searchParams.get("date") ?? new Date().toISOString().split("T")[0];
   const dateObj = new Date(dateStr + "T00:00:00.000Z");
 
+  // Validasi: Tolak jika proyek sudah diarsipkan
+  const project = await prisma.project.findUnique({
+    where: { id: BigInt(id) },
+    select: { isArchived: true },
+  });
+  if (!project) return NextResponse.json({ error: "Proyek tidak ditemukan" }, { status: 404 });
+  if (project.isArchived) {
+    return NextResponse.json(
+      { error: "Proyek ini sudah diarsipkan" },
+      { status: 403 }
+    );
+  }
+
   const workers = await prisma.worker.findMany({
     where: { projectId: BigInt(id), isActive: true },
     include: {
