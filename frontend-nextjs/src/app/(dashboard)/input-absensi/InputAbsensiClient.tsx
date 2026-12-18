@@ -36,6 +36,15 @@ function formatDate(date: Date): string {
   return `${dayName}, ${dateStr}`;
 }
 
+// Helper: format Date ke "YYYY-MM-DD" berdasarkan tanggal LOKAL (bukan UTC)
+// Menghindari geser hari akibat toISOString() yang selalu UTC
+function toLocalDateStr(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function InputAbsensiClient({ projects }: { projects: ProjectOption[] }) {
   const toast = useToast();
   const router = useRouter();
@@ -125,7 +134,7 @@ export function InputAbsensiClient({ projects }: { projects: ProjectOption[] }) 
 
       setLoading(true);
       try {
-        const dateStr = selectedDate.toISOString().split("T")[0];
+        const dateStr = toLocalDateStr(selectedDate);
         const res = await fetch(`/api/attendance/project/${selectedProject}?date=${dateStr}`);
 
         if (!res.ok) {
@@ -223,7 +232,7 @@ export function InputAbsensiClient({ projects }: { projects: ProjectOption[] }) 
 
     setSubmitting(true);
     try {
-      const dateStr = selectedDate.toISOString().split("T")[0];
+      const dateStr = toLocalDateStr(selectedDate);
       
       const payload = {
         project_id: Number(selectedProject),
@@ -295,7 +304,7 @@ export function InputAbsensiClient({ projects }: { projects: ProjectOption[] }) 
 
     setSubmitting(true);
     try {
-      const dateStr = selectedDate.toISOString().split("T")[0];
+      const dateStr = toLocalDateStr(selectedDate);
 
       const res = await fetch(
         `/api/attendance?workerId=${editingWorker.worker_id}&projectId=${selectedProject}&date=${dateStr}`,
@@ -383,7 +392,7 @@ export function InputAbsensiClient({ projects }: { projects: ProjectOption[] }) 
 
     setSubmitting(true);
     try {
-      const dateStr = selectedDate.toISOString().split("T")[0];
+      const dateStr = toLocalDateStr(selectedDate);
       
       // Filter: hanya worker baru yang belum diabsen
       const workersToSubmit = workers
