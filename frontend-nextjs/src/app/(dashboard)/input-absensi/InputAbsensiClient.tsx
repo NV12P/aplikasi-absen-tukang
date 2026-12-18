@@ -225,11 +225,6 @@ export function InputAbsensiClient({ projects }: { projects: ProjectOption[] }) 
       return;
     }
 
-    if (isFutureDate()) {
-      toast.error("Tidak bisa mengupdate absensi untuk tanggal yang belum terjadi!");
-      return;
-    }
-
     setSubmitting(true);
     try {
       const dateStr = toLocalDateStr(selectedDate);
@@ -382,11 +377,6 @@ export function InputAbsensiClient({ projects }: { projects: ProjectOption[] }) 
   async function handleSave() {
     if (!selectedProject) {
       toast.error("Silakan pilih proyek terlebih dahulu!");
-      return;
-    }
-
-    if (isFutureDate()) {
-      toast.error("Tidak bisa menyimpan absensi untuk tanggal yang belum terjadi!");
       return;
     }
 
