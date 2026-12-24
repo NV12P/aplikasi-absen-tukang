@@ -6,10 +6,13 @@ export default async function DashboardPage() {
   today.setUTCHours(0, 0, 0, 0);
 
   // Semua query dijalankan paralel sekaligus — tidak ada N+1
-  const [totalProjects, totalWorkers, todayAttendances, rawActiveProjects, todayAttendancePerProject] =
+  const [totalProjects, allWorkers, todayAttendances, rawActiveProjects, todayAttendancePerProject] =
     await Promise.all([
       prisma.project.count(),
-      prisma.worker.count(),
+      // Ambil name + positionId untuk hitung pekerja unik (sama dengan groupWorkers di PekerjaClient)
+      prisma.worker.findMany({
+        select: { name: true, positionId: true },
+      }),
       prisma.attendance.findMany({
         where: { date: today },
         select: { status: true },
@@ -45,6 +48,12 @@ export default async function DashboardPage() {
         return projectCount;
       }),
     ]);
+
+  // Hitung pekerja unik berdasarkan nama + positionId — identik dengan groupWorkers() di PekerjaClient
+  const uniqueWorkerKeys = new Set(
+    allWorkers.map((w) => `${w.name.toLowerCase().trim()}::${w.positionId}`)
+  );
+  const totalWorkers = uniqueWorkerKeys.size;
 
   const presentToday = todayAttendances.filter(
     (a) => a.status === "hadir" || a.status === "lembur"
